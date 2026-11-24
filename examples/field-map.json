@@ -1,0 +1,23 @@
+{
+  "columns": {
+    "campaign_name": "Campaign name",
+    "adset_name": "Ad set name",
+    "account_id": "Ad account ID",
+    "page_id": "Page ID",
+    "country": "Country code",
+    "timezone": "Account time zone",
+    "budget_amount": "Ad set lifetime budget",
+    "start_time": "Start time",
+    "end_time": "End time",
+    "ad_name": "Ad name",
+    "headline": "Ad headline",
+    "primary_text": "Ad copy",
+    "image_hash": "Image hash",
+    "destination_url": "Landing page"
+  },
+  "defaults": {
+    "objective": "OUTCOME_TRAFFIC",
+    "budget_type": "lifetime",
+    "currency": "USD"
+  }
+}

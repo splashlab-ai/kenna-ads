@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kenna-ads": {
+      "type": "stdio",
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/kenna.sh", "mcp"]
+    }
+  }
+}
