@@ -8,6 +8,10 @@ import unicodedata
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+if __package__:
+    from .install import SKILL_DIR, SKILL_FILES
+else:
+    from install import SKILL_DIR, SKILL_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json")
@@ -18,17 +22,14 @@ PUBLIC_FILES = {
     "docs": "campaign-parameters.md hosts.md local-auth.md recovery.md remote.md user-inputs.md".split(),
     "examples": "field-map.json launch.json research.csv".split(),
     "scripts": "install.py kenna.sh release.py".split(),
-    "skills/launch-meta-ads": "SKILL.md input.md references/launch-brief.md references/sample-campaign.md".split(),
-    "kenna": (
-        "__init__.py app.py auth_form.py campaign_plan.py campaign_provider.py campaign_review.py "
-        "desktop_auth.py intake.py launch.py mcp.py media.py plan.py providers.py questions.py video_upload.py"
-    ).split(),
+    SKILL_DIR: SKILL_FILES,
+    "kenna": ["__init__.py"],
     "tests": (
         "__init__.py test_agent_workflow.py test_app.py test_asset_discovery.py test_auth_form.py "
         "test_campaign_plan.py test_campaign_provider.py test_campaign_workflow.py test_cli.py "
         "test_desktop_auth.py test_intake.py test_json_receipts.py test_launch.py test_local_questions.py "
         "test_mcp.py test_mcp_questions.py test_media.py test_multi_launch.py test_native_plan.py "
-        "test_packaging.py test_plan.py test_providers.py test_release.py test_runtime_setup.py test_video_upload.py"
+        "test_packaging.py test_plan.py test_providers.py test_release.py test_runtime_setup.py test_skill_install.py test_video_upload.py"
     ).split(),
 }
 
@@ -60,13 +61,15 @@ def release_version(sources):
         raise ValueError("Plugin manifests must agree on a numeric release version.")
     mcp_versions = re.findall(
         r'"serverInfo"\s*:\s*\{\s*"name"\s*:\s*"kenna-ads"\s*,\s*"version"\s*:\s*"([^"]+)"\s*\}',
-        sources["kenna/mcp.py"].decode(),
+        sources[f"{SKILL_DIR}/scripts/kenna/mcp.py"].decode(),
     )
     if mcp_versions != [version]:
         raise ValueError("MCP serverInfo must advertise the plugin version.")
     archive_names = re.findall(r"kenna-ads-(\d+\.\d+\.\d+)\.zip", sources["README.md"].decode())
     if set(archive_names) != {version}:
         raise ValueError("README download instructions must match the release version.")
+    if sources["examples/launch.json"] != sources[f"{SKILL_DIR}/scripts/examples/launch.json"]:
+        raise ValueError("The public example must match the standalone skill's demo.")
     return version
 
 

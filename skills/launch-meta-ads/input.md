@@ -11,7 +11,7 @@ Assemble arguments from the conversation and the user's selected materials. Use 
 
 ## CLI and MCP entry points
 
-On macOS or Linux prefix CLI commands below with `sh /path/to/kenna/scripts/kenna.sh`. Resolve `../../scripts/kenna.sh` from the installed skill directory. Run `setup` with this launcher to check and repair the runtime. The Python CLI remains available as `kenna_agent.py` when a compatible interpreter and time-zone data are already installed.
+On macOS or Linux, resolve `scripts/kenna.sh` against the installed directory containing `SKILL.md`. Invoke the commands below as `sh "<skill-directory>/scripts/kenna.sh" COMMAND`. Run `setup` to check and repair the runtime. With Python 3.10+ and IANA time zone data installed, the Python entry point is `scripts/kenna_agent.py` in the same skill directory.
 
 | CLI | Optional MCP | Purpose |
 |---|---|---|

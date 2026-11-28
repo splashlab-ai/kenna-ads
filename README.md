@@ -1,21 +1,24 @@
 # Kenna Ads
 
-**Give your personal agent the tools to launch Meta ads with one install.**
+**Give your personal agent the ability to launch Facebook and Instagram ads with one skill.**
 
-Tell your agent what you want to promote on Facebook or Instagram. It uses the product details you have already shared, asks for what is missing, and puts the budget, audience, copy, and creative in front of you for review. Once you approve, it creates the ads in your own Meta account.
-
-[Install](#install) | [Try a prompt](#try-a-prompt) | [Explore the features](#what-your-agent-can-do)
+Tell your agent what you want to promote. Kenna turns the product details you have already shared into a campaign with a budget, audience, copy, and creative you can review. Once you approve, the agent creates the ads in your own Meta account.
 
 ## Install
 
-Download `kenna-ads-1.0.0.zip` and unzip it, or use a local checkout. Open the extracted folder in your agent and say “Set up Kenna Ads for me.” On macOS and Linux the agent runs the installer below for its host, which checks Python and time zone data and installs missing runtime components for your user account. The host CLI must already be available. Open a new session after installation.
+**Paste this into Codex or Claude Code.**
 
-| Agent | Install command |
-| --- | --- |
-| Codex | `sh scripts/kenna.sh install codex` |
-| Claude Code | `sh scripts/kenna.sh install claude` |
+> Install the `launch-meta-ads` skill from the GitHub repository `splashlab-ai/kenna-ads` for my user account. Use the skills CLI, help me set up any missing tools, and run the offline demo. Then help me plan my first Meta campaign.
 
-**Using ChatGPT dot?** Unzip the project into your Downloads folder. In the ChatGPT desktop app, open your dot's profile and select **Computers → Your computer → Allow access**. Confirm and keep the app open and your computer online. Start your first message with “Use the kenna-ads folder in my Downloads, run setup for me, and help me launch an ad.” [Local access for dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+Or run this once in a terminal to install the skill for both agents across all your projects.
+
+```sh
+npx --yes skills add splashlab-ai/kenna-ads --skill launch-meta-ads -a codex claude-code -g -y
+```
+
+Installation uses Git and Node.js 22.20 or later with `npx`. The skill includes the ad tools. On macOS and Linux, its launcher checks Python and installs missing runtime components on first use. If your agent was already open and the skill does not appear, start a new session.
+
+**Using ChatGPT dot?** Enable **Computers → Your computer → Allow access** in your dot's desktop profile and keep the app open. Ask your dot to install the skill there with the `codex` target and use `~/.agents/skills/launch-meta-ads/SKILL.md` for the offline demo. [Host instructions](docs/hosts.md)
 
 ## Try a prompt
 
@@ -34,8 +37,6 @@ Connect Meta from the conversation using an existing access token with access to
 | Prepare the ads | Upload selected images or videos from your computer, or reuse media already in your ad account. Pair each creative with copy, a headline, and a destination. Ask the agent to reuse settings from a specific campaign if you have one. |
 | Create and verify | Create the approved campaign, ad sets, and ads. Keep them paused if requested. Enable delivery only with your explicit approval, then check the status in Meta and return the Ads Manager links. |
 
-**Try it without spending.** Say “Run the Kenna Ads offline demo.” Your agent runs `sh scripts/kenna.sh demo` with simulated data. The demo makes no requests to Meta.
-
 ## Creative files
 
 | Asset | How to use it |
@@ -46,10 +47,6 @@ Connect Meta from the conversation using an existing access token with access to
 
 The agent can pass a local path to the CLI or the file-based MCP tools without putting the file contents in chat. Meta determines eligibility for each placement based on the format, duration, aspect ratio, and file size. [Meta Ads Guide](https://www.facebook.com/business/ads-guide) | [Ad Images API](https://developers.facebook.com/docs/marketing-api/reference/ad-account/adimages/) | [Ad Videos API](https://developers.facebook.com/docs/marketing-api/reference/ad-account/advideos/)
 
-## Execution notes
+Kenna runs on your computer. You can try its offline demo with simulated data before connecting Meta. Creating actual ads requires access to your Meta account and a choice of creative. Paused plans stay paused, and test plans block activation.
 
-The agent reads the [launch skill](skills/launch-meta-ads/SKILL.md), runs `sh scripts/kenna.sh setup` from the project folder, and fills in the campaign template from your answers. It calls the local CLI through the same launcher. Live creation requires an authorized Meta account and selected media. Your agent can draft a plan while you gather creative.
-
-Your agent and its host collect your approval for live spend. Kenna enforces the pause setting on paused plans and blocks activation on test plans.
-
-Codex and Claude Code have local installers. The Muse installer still needs testing in Muse. The full path from dot to ad creation in a real Meta account also awaits verification. [Agent installation details](docs/hosts.md)
+For Muse, local plugins, or the optional MCP tools, see the [host guide](docs/hosts.md). The complete source is also distributed as `kenna-ads-1.0.0.zip`.

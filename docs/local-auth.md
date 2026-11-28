@@ -1,6 +1,6 @@
 # Connect Meta from the conversation
 
-The agent checks the existing connection first. If an access token is needed, use the method the user selected. The user supplies a Meta token that already has permission for their advertising account. Saving it does not verify its permissions. Call `accounts` or `list_ad_accounts` after saving to check access.
+The agent checks the existing connection first. If an access token is needed, use the method the user selected. The user supplies a Meta token that already has permission for their advertising account. Saving it does not verify its permissions. Call `accounts` or `list_ad_accounts` after saving to check access. Run the CLI examples from the directory containing the installed `SKILL.md`.
 
 | Entry method | Agent action |
 | --- | --- |

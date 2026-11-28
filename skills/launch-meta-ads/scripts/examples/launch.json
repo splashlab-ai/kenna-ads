@@ -1,0 +1,34 @@
+{
+  "materials_confirmed": true,
+  "campaign": {
+    "name": "Trail shoes launch",
+    "account_id": "act_100000000001",
+    "page_id": "200000000001",
+    "objective": "OUTCOME_TRAFFIC"
+  },
+  "ad_set": {
+    "name": "US website traffic",
+    "country": "US",
+    "currency": "USD",
+    "timezone": "America/Los_Angeles",
+    "lifetime_budget": "350.00",
+    "start_time": "2030-06-01T09:00:00-07:00",
+    "end_time": "2030-06-08T09:00:00-07:00"
+  },
+  "ads": [
+    {
+      "name": "Grip",
+      "headline": "Grip on loose trails",
+      "primary_text": "A textured sole for your next trail walk.",
+      "image_hash": "11111111111111111111111111111111",
+      "destination_url": "https://example.com/trail-shoes"
+    },
+    {
+      "name": "Comfort",
+      "headline": "Comfort on long walks",
+      "primary_text": "A cushioned fit for everyday trail walks.",
+      "image_hash": "22222222222222222222222222222222",
+      "destination_url": "https://example.com/trail-shoes"
+    }
+  ]
+}

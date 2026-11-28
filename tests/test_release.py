@@ -28,7 +28,7 @@ class SourceReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "English"):
                 build(root)
             shutil.copyfile(ROOT / "docs" / "hosts.md", root / "docs" / "hosts.md")
-            (root / "README.md").write_text("version mismatch")
+            (root / "README.md").write_text("Download kenna-ads-0.0.1.zip")
             with self.assertRaisesRegex(ValueError, "README"):
                 build(root)
             self.assertEqual(second.read_bytes(), first)

@@ -1,47 +1,68 @@
 # Use Kenna with your agent
 
-Kenna runs on the user's computer. On macOS or Linux, the agent can run `sh scripts/kenna.sh setup` from the project root to check Python and the IANA time zone database and install missing runtime components. Plugin installation requires the host's CLI. The local execution environment also needs network access to Meta for live operations.
+## Install the skill
 
-## Install the local plugin
+Run this command from any directory on the computer where your agent will run Kenna. It installs the skill for Codex and Claude Code across the user's projects.
 
-Run the command for your host from the project root.
+```sh
+npx --yes skills add splashlab-ai/kenna-ads --skill launch-meta-ads -a codex claude-code -g -y
+```
 
-| Host | Install command | After installation |
-| --- | --- | --- |
-| Claude Code | `sh scripts/kenna.sh install claude` | Open a new session and check that the Kenna skill and CLI are available. |
-| Codex | `sh scripts/kenna.sh install codex` | Open a new session and check that the Kenna skill and CLI are available. |
-| Muse Code | `sh scripts/kenna.sh install muse` | Check local execution and credential access. The installer still needs testing in Muse. |
+For a single host, keep only `codex` or `claude-code` after `-a`. The installer needs Git, Node.js 22.20 or later with npm/npx, and access to GitHub and the npm registry. A private GitHub repository also requires the user's Git credentials. On macOS and Linux, the included launcher checks Python 3.10+ and IANA time zone data on first use. It can download missing components with `uv` or `curl`. [Skills CLI](https://github.com/vercel-labs/skills)
 
-The default installation includes the skill and local CLI. To register MCP tools over stdio as well, add `--with-mcp`, for example `sh scripts/kenna.sh install codex --with-mcp`. For an offline installation that uses simulated data, use `sh scripts/kenna.sh install codex --demo`. This also enables MCP and locks the tools to demo mode.
+| Host | Default global skill path |
+| --- | --- |
+| Codex | `~/.agents/skills/launch-meta-ads/` |
+| Claude Code | `~/.claude/skills/launch-meta-ads/` |
 
-The installer copies the runtime, plugin manifests, and skill into `kenna-ads/marketplace` under the user's data directory, then runs the host's install command. The default data directory is `~/.local/share`. Use `XDG_DATA_HOME` to change the data root or `--marketplace-dir PATH` to choose the marketplace directory directly. Use `--build-only` to prepare the package without installing it in the host.
+Ask your agent to run the Kenna Ads offline demo. It should find the installed `SKILL.md` and run the included launcher. With the default Codex path, run the following command.
 
-The default runtime connects to Meta with the user's own credentials. On first use, the agent guides the user through [connecting an account](local-auth.md).
+```sh
+sh "$HOME/.agents/skills/launch-meta-ads/scripts/kenna.sh" demo
+```
+
+The demo uses simulated data. For a real campaign, ask the agent to advertise your product and [connect your Meta account](local-auth.md) when prompted. The host needs local execution, access to your selected files, and network access to Meta. Kenna sends the ad requests from your computer.
+
+## ChatGPT dot and Muse
+
+In the ChatGPT desktop app on the computer you want to use, open your dot's profile. Under **Computers**, select **Your computer → Allow access** and confirm. Keep the app open and the computer online. [Connect your computer to dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+Give your dot this instruction.
+
+> On my connected computer, use the skills CLI to install `launch-meta-ads` from `splashlab-ai/kenna-ads` globally with the `codex` agent target. Read `~/.agents/skills/launch-meta-ads/SKILL.md`, run its offline demo, and help me plan a Meta ad.
+
+The `codex` target gives the dot a specific local directory to read. A Muse session with local shell and file access can use the same explicit path. Kenna's live ad creation flow still needs end-to-end verification in dot and Muse.
+
+## Optional plugin and MCP installation
+
+The standalone skill already includes the CLI. If your host also needs named MCP tools over stdio, use the existing plugin installer from a source checkout with the host CLI available.
+
+| Host | Command from the checkout root |
+| --- | --- |
+| Claude Code | `sh scripts/kenna.sh install claude --with-mcp` |
+| Codex | `sh scripts/kenna.sh install codex --with-mcp` |
+| Muse Code | `sh scripts/kenna.sh install muse --with-mcp` (host integration unverified) |
+
+Omit `--with-mcp` for the legacy skill-and-CLI plugin. Use `--demo` for an offline plugin pinned to simulated data. The installer uses `~/.local/share/kenna-ads/marketplace` by default. Set `XDG_DATA_HOME` to change the data root or pass `--marketplace-dir PATH`. Use `--build-only` to prepare the package without installing it in a host. Open a new session after installing a plugin.
 
 ## Run the CLI directly
 
-An agent that can read the skill and execute local commands can run `sh scripts/kenna.sh` with the relevant CLI subcommand. When a suitable Python runtime is already available, it can call `kenna_agent.py` directly. The agent assembles the campaign specification from the conversation and passes JSON on stdin. See the [input and tool reference](../skills/launch-meta-ads/input.md).
+Resolve `scripts/kenna.sh` from the directory containing the installed `SKILL.md`. The launcher accepts all CLI subcommands. The Python entry point is `scripts/kenna_agent.py` in that directory.
 
-Check `connection`, list `accounts`, and read `assets` for the selected account. Read `reference` if the user wants to reuse campaign settings. Resolve the user's selected media, then call `validate-campaign` and `prepare-campaign`. After approval, call `stage`. Keep a paused plan paused. For a plan approved for live delivery, call `activate`, then `status --refresh` to read its state. The CLI saves a JSON receipt. CLI and MCP share receipts when both run as the same system user with the same `KENNA_STATE_DIR`.
-
-With MCP enabled, use `tools/list` to discover the available tools. They cover interactive questions, connecting Meta, reading accounts and assets, uploading selected media, validating and preparing campaigns, staging and activating approved plans, and reading launch status. A host may prefix tool names.
-
-## Host requirements
-
-The host must grant access to the installed files, local execution and the network. An agent confined to remote HTTPS tools needs a separate way to invoke the local runtime. Kenna ships the local CLI and stdio MCP adapter. The host manages user approval and tool permissions. Offline tests exercise the local workflow; each host and real Meta account still needs its own integration check.
+The agent builds the campaign spec from your conversation and passes JSON on stdin. It checks `connection`, reads `accounts` and `assets`, and resolves selected media. It validates and prepares the plan before asking you to approve creation. It calls `stage` to create paused objects and `activate` only for an approved live plan, then reads `status --refresh` to verify the result. CLI and optional MCP share receipts when both run as the same system user with the same `KENNA_STATE_DIR`. [Input and tool reference](../skills/launch-meta-ads/input.md)
 
 ## Uninstall
 
-Use the command for the host where you installed the plugin.
+Run this command to remove the global skill from Codex and Claude Code.
+
+```sh
+npx --yes skills remove launch-meta-ads -a codex claude-code -g -y
+```
+
+If you used the plugin installer instead, use the uninstall command for your host.
 
 - Claude Code: `claude plugin uninstall kenna-ads@kenna-ads-local`
 - Codex: `codex plugin remove kenna-ads@kenna-ads-local`
 - Muse Code: `muse plugins remove kenna-ads`
 
-Receipts and credentials live outside the plugin code directory. Keep the original receipt when recovering an interrupted launch.
-
-## Host documentation
-
-- [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)
-- [OpenAI plugin packaging and local installation](https://developers.openai.com/plugins/build/plugins)
-- [Muse Code plugin compatibility](https://meta-models.github.io/muse-code-sdk/next/guides/plugins/concepts/compatibility/)
+Receipts and credentials live outside the installed skill. Keep the original receipt when recovering an interrupted launch.

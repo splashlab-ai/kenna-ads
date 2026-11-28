@@ -2,7 +2,7 @@
 
 Each launch has a local JSON receipt containing the plan, the steps attempted, the Meta object IDs already returned, and the most recently observed states. Kenna records a write before sending it and records its ID when Meta replies.
 
-Use the original execution mode, account, and `KENNA_STATE_DIR`. Replace `PLAN_ID` with the full plan ID from the original receipt.
+Use the original execution mode, account, and `KENNA_STATE_DIR`. Run the commands from the directory containing the installed `SKILL.md`. Replace `PLAN_ID` with the full plan ID from the original receipt.
 
 ```sh
 sh scripts/kenna.sh status PLAN_ID --refresh

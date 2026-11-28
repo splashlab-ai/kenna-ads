@@ -15,6 +15,15 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "kenna-ads"
 MARKET = "kenna-ads-local"
 MARKER = ".kenna-marketplace-v1"
+SKILL_DIR = "skills/launch-meta-ads"
+SKILL_FILES = [
+    "SKILL.md", "input.md", "references/launch-brief.md", "references/sample-campaign.md",
+    "scripts/kenna.sh", "scripts/python-runtime.sh", "scripts/kenna_agent.py", "scripts/examples/launch.json",
+    *("scripts/kenna/" + name for name in (
+        "__init__.py app.py auth_form.py campaign_plan.py campaign_provider.py campaign_review.py cli.py "
+        "desktop_auth.py intake.py launch.py mcp.py media.py plan.py providers.py questions.py video_upload.py"
+    ).split()),
+]
 
 
 def package_files(root, demo=False, with_mcp=False):
@@ -22,12 +31,11 @@ def package_files(root, demo=False, with_mcp=False):
     with_mcp = with_mcp or demo
     files = [root / p for p in (
         "plugin.json", ".claude-plugin/plugin.json",
-        ".codex-plugin/plugin.json", "kenna_agent.py", "scripts/kenna.sh", "examples/launch.json",
+        ".codex-plugin/plugin.json", "kenna_agent.py", "scripts/kenna.sh", "kenna/__init__.py", "examples/launch.json",
     )]
     if with_mcp:
         files.extend(root / name for name in ("mcp.json", ".mcp.json"))
-    files.extend(sorted((root / "skills" / "launch-meta-ads").rglob("*.md")))
-    files.extend(sorted((root / "kenna").rglob("*.py")))
+    files.extend(root / SKILL_DIR / name for name in SKILL_FILES)
     if (root / "LICENSE").is_file():
         files.append(root / "LICENSE")
     contents = {p.relative_to(root): p.read_bytes() for p in files}
@@ -36,7 +44,8 @@ def package_files(root, demo=False, with_mcp=False):
         codex_manifest.pop("mcpServers", None)
         contents[Path(".codex-plugin/plugin.json")] = (json.dumps(codex_manifest, indent=2) + "\n").encode()
     if demo:
-        contents[Path("kenna_agent.py")] = contents[Path("kenna_agent.py")].replace(
+        cli = Path(SKILL_DIR) / "scripts/kenna/cli.py"
+        contents[cli] = contents[cli].replace(
             b"DEMO_ONLY = False", b"DEMO_ONLY = True")
     if with_mcp:
         for name in ("mcp.json", ".mcp.json"):

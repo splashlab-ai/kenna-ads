@@ -10,6 +10,8 @@ from unittest.mock import patch
 
 from kenna.desktop_auth import DesktopAuth, TokenStore, connect_interactive, connect_dialog
 
+SKILL_ENTRY = Path(__file__).resolve().parents[1] / "skills" / "launch-meta-ads" / "scripts" / "kenna_agent.py"
+
 
 class DesktopAuthTests(unittest.TestCase):
     def setUp(self):
@@ -58,7 +60,7 @@ class DesktopAuthTests(unittest.TestCase):
         self.assertFalse(status["connected"])
         self.assertNotIn("authorization_url", status)
         self.assertNotIn("unused-private-secret", json.dumps(status))
-        self.assertEqual(["python3", str(Path(__file__).resolve().parents[1] / "kenna_agent.py"), "connect-meta", "--token"], shlex.split(status["local_command"]))
+        self.assertEqual(["python3", str(SKILL_ENTRY), "connect-meta", "--token"], shlex.split(status["local_command"]))
         self.assertIn("existing Meta token", status["next_step"])
 
     def test_locked_credential_store_returns_operator_instruction(self):
@@ -66,7 +68,7 @@ class DesktopAuthTests(unittest.TestCase):
             status = self.auth.status(start_login=True)
         self.assertFalse(status["connected"])
         self.assertIn("keychain", status["configuration_detail"])
-        self.assertEqual(["python3", str(Path(__file__).resolve().parents[1] / "kenna_agent.py"), "connect-meta", "--token"], shlex.split(status["local_command"]))
+        self.assertEqual(["python3", str(SKILL_ENTRY), "connect-meta", "--token"], shlex.split(status["local_command"]))
 
     def test_terminal_token_input_requires_interactive_owner(self):
         with patch("kenna.desktop_auth.sys.stdin.isatty", return_value=False), self.assertRaisesRegex(ValueError, "interactive"):

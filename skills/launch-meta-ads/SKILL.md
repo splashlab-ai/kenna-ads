@@ -7,7 +7,7 @@ description: Launch Meta ads for a user's app or product, starting from requests
 
 Use this skill when the user wants help advertising, even if they have supplied only a sentence. The product, account and assets always come from this user's context. No example brand, account, budget, country, Pixel or application ID is a default.
 
-Run Kenna in the user's local execution environment. On macOS or Linux, resolve `../../scripts/kenna.sh` relative to this installed skill, run it with `sh` and the argument `setup` to check and install missing runtime dependencies, then pass subsequent CLI arguments to that launcher. Do this work for the user. Respect host approval for system changes. If setup fails, report the actual blocker and continue any questions that do not depend on the runtime. Use the optional Kenna MCP tools when available.
+Run Kenna on the user's computer. Locate the directory containing this `SKILL.md` and use its `scripts/kenna.sh` for every CLI call. On macOS or Linux, run `sh "<skill-directory>/scripts/kenna.sh" setup` to check and repair the runtime. When the user asks to try the skill, run the same launcher with `demo` for an offline example that needs no Meta token. Handle setup for the user and respect host approval for system changes. If setup fails, report the actual blocker and continue any questions that do not depend on the runtime. Use the optional Kenna MCP tools when available.
 
 Read [references/launch-brief.md](references/launch-brief.md) for the guided intake and internal brief. Read [input.md](input.md) when compiling API arguments. Use the [sample campaign](references/sample-campaign.md) when the user wants to see a worked example. Do not ask a new user to fill any of these files.
 
