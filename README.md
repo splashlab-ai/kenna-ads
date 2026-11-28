@@ -1,5 +1,7 @@
 # Kenna Ads
 
+[![Install Kenna Ads in Codex or Claude Code, review an app campaign's audience and budget, and create a paused ad in Meta Ads Manager.](docs/assets/kenna-ads-overview.webp)](#install)
+
 **Give your personal agent the ability to launch Facebook and Instagram ads with one skill.**
 
 Tell your agent what you want to promote. Kenna turns the product details you have already shared into a campaign with a budget, audience, copy, and creative you can review. Once you approve, the agent creates the ads in your own Meta account.

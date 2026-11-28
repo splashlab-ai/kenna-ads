@@ -15,6 +15,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json")
+PUBLIC_IMAGES = (Path("docs/assets/kenna-ads-overview.webp"),)
 # Add new public files explicitly. Local notes, old distributions, and new
 # runtime artifacts do not become public just because they appear in the tree.
 PUBLIC_FILES = {
@@ -36,6 +37,7 @@ PUBLIC_FILES = {
 
 def public_sources(root):
     names = [Path(folder) / name for folder, entries in PUBLIC_FILES.items() for name in entries]
+    names.extend(PUBLIC_IMAGES)
     for optional in ("LICENSE", "NOTICE"):
         if os.path.lexists(root / optional):
             names.append(Path(optional))
@@ -45,12 +47,14 @@ def public_sources(root):
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Missing or symlinked release file: {name}")
         data = path.read_bytes()
+        sources[name.as_posix()] = data
+        if name in PUBLIC_IMAGES:
+            continue
         text = data.decode("utf-8")
         # The public repository is English-only. Keep input handling multilingual.
         scripts = ("CJK ", "KANGXI ", "BOPOMOFO ", "IDEOGRAPHIC ", "FULLWIDTH ")
         if any(unicodedata.name(ch, "").startswith(scripts) for ch in text if not ch.isascii()):
             raise ValueError(f"Use English text and punctuation in public files: {name}")
-        sources[name.as_posix()] = data
     return sources
 
 
