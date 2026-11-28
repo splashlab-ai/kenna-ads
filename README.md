@@ -1,6 +1,6 @@
 # Kenna Ads
 
-[![Install Kenna Ads in Codex or Claude Code, review an app campaign's audience and budget, and create a paused ad in Meta Ads Manager.](docs/assets/kenna-ads-overview.webp)](#install)
+[![Install Kenna Ads in Codex or Claude Code. A sample campaign for Tandemboard, a team project management app, targets US website purchases at $30 per day and appears paused in Meta Ads Manager.](docs/assets/kenna-ads-overview.webp)](#install)
 
 **Give your personal agent the ability to launch Facebook and Instagram ads with one skill.**
 
