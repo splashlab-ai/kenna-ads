@@ -15,7 +15,10 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json")
-PUBLIC_IMAGES = (Path("docs/assets/kenna-ads-overview.webp"),)
+PUBLIC_IMAGES = (
+    Path("docs/assets/kenna-ads-overview.webp"),
+    Path("docs/assets/kenna-ads-campaign-launch.webp"),
+)
 # Add new public files explicitly. Local notes, old distributions, and new
 # runtime artifacts do not become public just because they appear in the tree.
 PUBLIC_FILES = {

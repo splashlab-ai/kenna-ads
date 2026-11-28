@@ -2,9 +2,9 @@
 
 [![Install Kenna Ads in Codex or Claude Code. A sample campaign for Tandemboard, a team project management app, targets US website purchases at $30 per day and appears paused in Meta Ads Manager.](docs/assets/kenna-ads-overview.webp)](#install)
 
-**Give your personal agent the ability to launch Facebook and Instagram ads with one skill.**
+**Plan and publish Facebook and Instagram campaigns with your personal agent.**
 
-Tell your agent what you want to promote. Kenna turns the product details you have already shared into a campaign with a budget, audience, copy, and creative you can review. Once you approve, the agent creates the ads in your own Meta account.
+Tell your agent what you want to promote. It uses the product details you have already shared to select a conversion event, plan the budget and audience, and pair your chosen creative with ad copy. Once you approve, it creates the ads in your Meta account, verifies their status, and returns a link to Ads Manager.
 
 ## Install
 
@@ -38,6 +38,8 @@ Connect Meta from the conversation using an existing access token with access to
 | Plan the spend | Check the account currency and time zone. Set a daily or lifetime budget at the campaign or ad set level, then show you the audience, placements, and schedule. |
 | Prepare the ads | Upload selected images or videos from your computer, or reuse media already in your ad account. Pair each creative with copy, a headline, and a destination. Ask the agent to reuse settings from a specific campaign if you have one. |
 | Create and verify | Create the approved campaign, ad sets, and ads. Keep them paused if requested. Enable delivery only with your explicit approval, then check the status in Meta and return the Ads Manager links. |
+
+![For a SaaS team subscription campaign, the personal agent selects the website Purchase event, plans a US audience and a $30 daily budget, and pairs a product demo with ad copy. After user approval, the created campaign appears in Meta Ads Manager with a Paused status.](docs/assets/kenna-ads-campaign-launch.webp)
 
 ## Creative files
 
