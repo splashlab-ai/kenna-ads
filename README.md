@@ -54,3 +54,9 @@ The agent can pass a local path to the CLI or the file-based MCP tools without p
 Kenna runs on your computer. You can try its offline demo with simulated data before connecting Meta. Creating actual ads requires access to your Meta account and a choice of creative. Paused plans stay paused, and test plans block activation.
 
 For Muse, local plugins, or the optional MCP tools, see the [host guide](docs/hosts.md). The complete source is also distributed as `kenna-ads-1.0.0.zip`.
+
+## License
+
+You may self-host and modify Kenna Ads, run ad campaigns for clients, and charge for campaign work and deliverables. Client permissions and ad platform terms still apply. You may share forks free of charge under the same license.
+
+Reselling the tool, bundling it in a paid product, or offering its functionality to third parties as a hosted or managed service requires prior written authorization from Splash Lab Hong Kong Limited. This includes free and single-customer hosting. See the [Kenna Community License 1.0](LICENSE).

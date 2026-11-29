@@ -17,7 +17,7 @@ MARKET = "kenna-ads-local"
 MARKER = ".kenna-marketplace-v1"
 SKILL_DIR = "skills/launch-meta-ads"
 SKILL_FILES = [
-    "SKILL.md", "input.md", "references/launch-brief.md", "references/sample-campaign.md",
+    "LICENSE", "SKILL.md", "input.md", "references/launch-brief.md", "references/sample-campaign.md",
     "scripts/kenna.sh", "scripts/python-runtime.sh", "scripts/kenna_agent.py", "scripts/examples/launch.json",
     *("scripts/kenna/" + name for name in (
         "__init__.py app.py auth_form.py campaign_plan.py campaign_provider.py campaign_review.py cli.py "

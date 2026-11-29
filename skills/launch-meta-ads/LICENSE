@@ -1,0 +1,47 @@
+Kenna Community License, Version 1.0
+
+Copyright © 2026 Splash Lab Hong Kong Limited.
+
+1. Scope and base terms
+
+This license applies to the software, skills, and accompanying materials
+distributed under it (the Work). The Licensor is Splash Lab Hong Kong
+Limited. Sections 1 through 9 of the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0.txt), are incorporated by
+reference, subject to the terms below. References to "this License" in
+those sections mean this Kenna Community License. In the event of a
+conflict, the terms below control. Third-party materials distributed under
+separate notices remain subject to their respective licenses.
+
+2. Self-hosting, client work, and sharing modifications
+
+You may install, run, and modify the Work for yourself or your organization,
+including on infrastructure you control. You may use it internally to
+create, deliver, or manage advertising campaigns for clients and charge
+for that work. You may share copies and publish forks, including modified
+versions, without charge under this same license. Include this license,
+retain applicable notices, and identify changes to files you distribute.
+
+3. Activities requiring separate authorization
+
+You must obtain prior written authorization from Splash Lab Hong Kong
+Limited before doing either of the following with the Work or a modified
+version of it:
+
+(a) Selling it, licensing it for a fee, or otherwise distributing it for
+commercial gain, including as part of a paid product or bundle.
+
+(b) Offering its functionality to a third party as a hosted or managed
+software service, including through a website, API, or customer workspace.
+This applies whether the service is paid or free and whether it serves one
+customer or many. An agency may operate the tool itself to do client work
+and deliver the resulting ads, campaigns, or reports under section 2.
+
+4. Outputs
+
+Splash Lab Hong Kong Limited claims no ownership of the videos, images,
+audio, ad copy, campaign plans, or reports you create by using the Work.
+You may use, sell, and deliver those outputs commercially, subject to rights
+in the inputs and applicable third-party terms, including model and ad
+platform terms. Copies of the Work or portions of its code included in a
+deliverable remain subject to this license.
